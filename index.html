@@ -86,6 +86,8 @@
         /* Sayfa sayfa kaydırma: her bölüm bir ekran, kaydırınca sıradaki bölüm komple gelir */
         .page { position: relative; scroll-snap-align: start; min-height: calc(100svh - 72px); display: flex; flex-direction: column; justify-content: center; }
         section.page { padding-bottom: 72px; }
+        /* Son iki ekran: başlıklar aynı üst hizadan başlar */
+        .page.top { justify-content: flex-start; padding-top: 56px; }
         /* Sıradaki ekran oku: belli belirsiz, yavaşça nefes alır */
         .next { position: absolute; left: 50%; bottom: 14px; width: 44px; height: 44px; margin-left: -22px; display: flex; align-items: center; justify-content: center; color: rgb(var(--muted)); opacity: .55; border-radius: 999px; transition: opacity .2s; }
         .next:hover { opacity: 1; }
@@ -211,7 +213,7 @@
         <div id="apps-grid"></div>
 
         <!-- Principles -->
-        <section class="page max-w-6xl mx-auto px-4 sm:px-6 py-12">
+        <section class="page top max-w-6xl mx-auto px-4 sm:px-6 py-12">
             <div class="text-center max-w-2xl mx-auto mb-8 sm:mb-12">
                 <span class="text-[13px] font-semibold text-fabro-muted">How we build</span>
                 <h2 class="font-display font-extrabold text-[40px] sm:text-[52px] tracking-tight leading-[1.04] text-fabro-ink mt-1"><span class="block">Less screen.</span><span class="block">More life.</span></h2>
@@ -237,8 +239,8 @@
         </section>
 
         <!-- Contact + footer: last screen -->
-        <section class="page max-w-6xl mx-auto px-4 sm:px-6 pt-12" style="padding-bottom:0">
-            <div class="flex-1 flex flex-col justify-center py-8">
+        <section class="page top max-w-6xl mx-auto px-4 sm:px-6 py-12" style="padding-bottom:0">
+            <div class="flex-1 flex flex-col pb-8">
                 <div class="text-center max-w-2xl mx-auto">
                     <span class="text-[13px] font-semibold text-fabro-muted">Support</span>
                     <h2 class="font-display font-extrabold text-[40px] sm:text-[52px] tracking-tight leading-[1.04] text-fabro-ink mt-1">Have a question?</h2>
