@@ -198,12 +198,13 @@
         <!-- Apps intro + shelf -->
         <section id="apps" class="page max-w-6xl mx-auto px-4 sm:px-6 py-12">
             <div class="text-center max-w-2xl mx-auto">
+                <span class="app-icon w-16 h-16 sm:w-[72px] sm:h-[72px] mx-auto mb-5" data-icon="fabro" style="box-shadow:0 12px 28px -10px rgba(0,0,0,.5)"></span>
                 <span class="text-[13px] font-semibold text-fabro-muted">Our apps</span>
                 <h2 class="font-display font-extrabold text-[32px] sm:text-[44px] tracking-tight leading-[1.08] text-fabro-ink mt-1">One idea, six apps.</h2>
                 <p class="mt-4 text-[17px] text-fabro-muted leading-relaxed">Each app takes one part of your day and makes it a little better.</p>
             </div>
             <div class="mt-10 mx-auto w-full max-w-4xl rounded-xl2 bg-fabro-surface border border-fabro-line px-4 sm:px-10 py-8 sm:py-10">
-                <div id="family" class="play grid grid-cols-4 sm:grid-cols-7 gap-y-7 gap-x-3 justify-items-center"></div>
+                <div id="family" class="play grid grid-cols-3 md:grid-cols-6 gap-y-8 gap-x-4 justify-items-center"></div>
             </div>
         </section>
 
@@ -449,11 +450,11 @@
             document.querySelectorAll('[data-icon]').forEach(el => { el.innerHTML = iconSvg(el.dataset.icon); });
             document.querySelectorAll('[data-ring-o]').forEach(el => { el.outerHTML = ringO; });
 
-            $('family').innerHTML = ['fabro', 'quiboo', 'moono', 'caliso', 'fightero', 'pensumo', 'voyaboo'].map(k => `
-                <div class="flex flex-col items-center gap-2.5 w-full">
-                    <span class="app-icon w-[68px] h-[68px] sm:w-[76px] sm:h-[76px]" style="box-shadow:0 8px 18px -6px rgba(20,20,19,.25)">${iconSvg(k)}</span>
-                    <span class="text-[13px] font-medium text-fabro-muted text-center leading-tight">${icons[k].name}</span>
-                </div>`).join('');
+            $('family').innerHTML = ['quiboo', 'moono', 'caliso', 'fightero', 'pensumo', 'voyaboo'].map(k => `
+                <button type="button" data-app="${k}" class="flex flex-col items-center gap-3 w-full rounded-2xl" aria-label="${icons[k].name} details">
+                    <span class="app-icon w-[88px] h-[88px] sm:w-[104px] sm:h-[104px] transition-transform hover:-translate-y-0.5" style="box-shadow:0 10px 22px -8px rgba(0,0,0,.45)">${iconSvg(k)}</span>
+                    <span class="text-[15px] font-semibold text-fabro-ink/80 text-center leading-tight">${icons[k].name}</span>
+                </button>`).join('');
 
             const groupHtml = g => `
                 <div id="${g.key}" class="${g.wide ? 'md:col-span-2' : ''}">
