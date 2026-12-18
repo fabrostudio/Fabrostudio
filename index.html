@@ -85,7 +85,6 @@
         html { scroll-padding-top: 72px; scroll-snap-type: y mandatory; }
         /* Sayfa sayfa kaydırma: her bölüm bir ekran, kaydırınca sıradaki bölüm komple gelir */
         .page { position: relative; scroll-snap-align: start; min-height: calc(100svh - 72px); display: flex; flex-direction: column; justify-content: center; }
-        footer { scroll-snap-align: end; }
         section.page { padding-bottom: 72px; }
         /* Sıradaki ekran oku: belli belirsiz, yavaşça nefes alır */
         .next { position: absolute; left: 50%; bottom: 14px; width: 44px; height: 44px; margin-left: -22px; display: flex; align-items: center; justify-content: center; color: rgb(var(--muted)); opacity: .55; border-radius: 999px; transition: opacity .2s; }
@@ -237,36 +236,39 @@
             </div>
         </section>
 
-        <!-- Contact -->
-        <section class="page max-w-6xl mx-auto px-4 sm:px-6 py-12">
-            <div class="cta rounded-xl2 px-6 sm:px-10 py-9 sm:py-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
-                <div class="max-w-xl">
-                    <h2 class="font-display font-extrabold text-[26px] sm:text-[30px] tracking-tight leading-tight">Have a question?</h2>
-                    <p class="mt-2 text-[15px] sm:text-[17px] leading-relaxed">Write to us about any of our apps, your subscription or your account. We reply within 24 hours on weekdays.</p>
+        <!-- Contact + footer: last screen -->
+        <section class="page max-w-6xl mx-auto px-4 sm:px-6 pt-12" style="padding-bottom:0">
+            <div class="flex-1 flex flex-col justify-center py-8">
+                <div class="cta rounded-xl2 px-6 sm:px-12 py-10 sm:py-14 text-center relative overflow-hidden" style="background-image:radial-gradient(90% 70% at 50% 0%, rgba(217,119,87,.16), transparent 70%)">
+                    <h2 class="font-display font-extrabold text-[34px] sm:text-[44px] tracking-tight leading-[1.08]">Have a question?</h2>
+                    <p class="mt-3 text-[16px] sm:text-[18px] leading-relaxed max-w-lg mx-auto">Write to us about any of our apps, your subscription or your account. We reply within 24 hours on weekdays.</p>
+                    <button onclick="openLegalModal('support')" class="cta-btn mt-7 min-h-[52px] px-7 rounded-full font-display font-semibold text-[16px] transition-opacity inline-flex items-center gap-2">
+                        <i data-lucide="mail" class="w-4 h-4"></i><span>Contact support</span>
+                    </button>
+                    <p class="mt-10 text-[13px] font-semibold opacity-80">Or get help with one app</p>
+                    <div id="help-apps" class="mt-4 grid grid-cols-3 sm:grid-cols-6 gap-y-5 gap-x-3 max-w-xl mx-auto"></div>
                 </div>
-                <button onclick="openLegalModal('support')" class="cta-btn min-h-[48px] px-6 rounded-full font-display font-semibold text-[15px] transition-opacity flex items-center gap-2 self-start md:self-auto flex-none">
-                    <i data-lucide="mail" class="w-4 h-4"></i><span>Contact support</span>
-                </button>
             </div>
+
+            <!-- Alt Bilgi: Fabro köşesi -->
+            <footer class="border-t border-fabro-line py-7 flex flex-col sm:flex-row items-center justify-between gap-4">
+                <div class="flex flex-col items-center sm:items-start gap-1.5">
+                    <div class="flex items-center gap-2.5">
+                        <span class="app-icon w-8 h-8" data-icon="fabro"></span>
+                        <span class="wm text-[17px] text-fabro-ink" aria-label="Fabro Studio">Fabr<span data-ring-o></span> <span class="font-bold">Studio</span></span>
+                    </div>
+                    <span class="text-[13px] font-medium text-fabro-muted">Every day. A little. Better.</span>
+                </div>
+                <div class="flex flex-wrap items-center justify-center gap-x-2 text-[13px] font-medium text-fabro-muted">
+                    <button onclick="openLegalModal('privacy')" class="px-2 min-h-[44px] hover:text-fabro-ink transition-colors">Privacy policy</button>
+                    <button onclick="openLegalModal('terms')" class="px-2 min-h-[44px] hover:text-fabro-ink transition-colors">Terms of use</button>
+                    <button onclick="openLegalModal('support')" class="px-2 min-h-[44px] hover:text-fabro-ink transition-colors">Support</button>
+                </div>
+                <p class="text-[13px] text-fabro-muted text-center sm:text-right">© 2026 Fabro Studio. All rights reserved.</p>
+            </footer>
         </section>
 
     </main>
-
-    <!-- Alt Bilgi: Fabro köşesi -->
-    <footer class="border-t border-fabro-line bg-fabro-surface">
-        <div class="max-w-6xl mx-auto px-4 sm:px-6 py-8 flex flex-col sm:flex-row items-center justify-between gap-5">
-            <div class="flex items-center gap-2.5">
-                <span class="app-icon w-8 h-8" data-icon="fabro"></span>
-                <span class="wm text-[17px] text-fabro-ink" aria-label="Fabro Studio">Fabr<span data-ring-o></span> <span class="font-bold">Studio</span></span>
-            </div>
-            <div class="flex flex-wrap items-center justify-center gap-x-2 text-[13px] font-medium text-fabro-muted">
-                <button onclick="openLegalModal('privacy')" class="px-2 min-h-[44px] hover:text-fabro-ink transition-colors">Privacy policy</button>
-                <button onclick="openLegalModal('terms')" class="px-2 min-h-[44px] hover:text-fabro-ink transition-colors">Terms of use</button>
-                <button onclick="openLegalModal('support')" class="px-2 min-h-[44px] hover:text-fabro-ink transition-colors">Support</button>
-            </div>
-            <p class="text-[13px] text-fabro-muted text-center sm:text-right">© 2026 Fabro Studio. All rights reserved.</p>
-        </div>
-    </footer>
 
     <!-- Detay ve yasal metin modalı -->
     <div id="app-modal" class="hidden fixed inset-0 z-50 bg-black/50 backdrop-blur-sm flex items-center justify-center p-4" onclick="if(event.target === this) closeAppModal()" role="dialog" aria-modal="true">
@@ -472,6 +474,12 @@
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-x-5 gap-y-10">${pg.map(groupHtml).join('')}</div>
                 </section>`).join('');
 
+            $('help-apps').innerHTML = ['quiboo', 'moono', 'caliso', 'fightero', 'pensumo', 'voyaboo'].map(k => `
+                <button type="button" data-help="${k}" class="flex flex-col items-center gap-2 rounded-2xl" aria-label="${icons[k].name} support">
+                    <span class="app-icon w-14 h-14 sm:w-[60px] sm:h-[60px] transition-transform hover:-translate-y-0.5">${iconSvg(k)}</span>
+                    <span class="text-[12px] font-semibold opacity-80">${icons[k].name}</span>
+                </button>`).join('');
+            document.querySelectorAll('[data-help]').forEach(b => b.addEventListener('click', () => openLegalModal('support', b.dataset.help)));
             document.querySelectorAll('[data-app]').forEach(b => b.addEventListener('click', () => openAppModal(b.dataset.app)));
             if (window.lucide) lucide.createIcons();
         }
@@ -513,7 +521,7 @@
                 ${quant}
                 <div class="flex items-center justify-between gap-3 pt-4 border-t border-fabro-line">
                     <span class="text-[13px] font-medium text-fabro-muted">${app.domain}</span>
-                    <button onclick="closeAppModal(); openLegalModal('support');" class="min-h-[44px] px-5 rounded-full bg-fabro-ink text-fabro-bg text-[13px] font-display font-semibold hover:bg-fabro-ink/90 transition-colors">
+                    <button onclick="closeAppModal(); openLegalModal('support', '${key}');" class="min-h-[44px] px-5 rounded-full bg-fabro-ink text-fabro-bg text-[13px] font-display font-semibold hover:bg-fabro-ink/90 transition-colors">
                         App support
                     </button>
                 </div>`;
@@ -529,7 +537,7 @@
         const legalBox = 'bg-fabro-bg rounded-xl2 p-5 border border-fabro-line space-y-3 text-[15px] text-fabro-ink/85 leading-relaxed';
         const okBtn = label => `<div class="pt-2 flex justify-end"><button onclick="closeAppModal()" class="min-h-[44px] px-6 rounded-full bg-fabro-ink text-fabro-bg text-[13px] font-display font-semibold">${label}</button></div>`;
 
-        function openLegalModal(type) {
+        function openLegalModal(type, appKey) {
             let html = '';
             if (type === 'privacy') {
                 html = `<div class="space-y-4">
@@ -558,7 +566,7 @@
                 </div>`;
             } else if (type === 'support') {
                 html = `<div class="space-y-4">
-                    ${legalHead('Help and contact', 'Fabro Studio support')}
+                    ${legalHead('Help and contact', appKey ? `${icons[appKey].name} support` : 'Fabro Studio support')}
                     <p class="text-[15px] text-fabro-muted leading-relaxed">Questions, feedback, subscriptions or account requests: write to us and a real person will reply.</p>
                     <div class="bg-fabro-bg rounded-xl2 p-5 border border-fabro-line space-y-3">
                         <div class="flex flex-wrap items-center justify-between gap-3">
